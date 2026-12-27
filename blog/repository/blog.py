@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from .. import models, schemas
-from fastapi import HTTPException, status, Response
+from fastapi import HTTPException, status
 
 
 def get_all(db : Session):
@@ -33,10 +33,11 @@ def update(id : int, request : schemas.Blog, db : Session):
     return 'updated'
 
 
-def display(id: int, db : Session):
-    blog = db.query(models.Blog).filter(models.Blog.id == id).first()
+def display(id:int,db:Session):
+    blog=db.query(models.Blog).filter(models.Blog.id==id).first()
     if not blog:
-        response.status_code = status.HTTP_404_NOT_FOUND
-        message = {'detail' : f"Blog with the id {id} is not found"}
-        return message
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Blog with id {id} is not found"
+        )
     return blog

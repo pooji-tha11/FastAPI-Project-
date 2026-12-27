@@ -1,11 +1,10 @@
-from pydantic import BaseModel
-from typing import List
+from pydantic import BaseModel, ConfigDict
+from typing import List, Optional
 
 class Blog(BaseModel):
     title : str
     body : str
-    class Config():
-        orm_mode = True
+    model_config = ConfigDict(from_attributes = True)
 
 
 class User(BaseModel):
@@ -17,14 +16,12 @@ class showUser(BaseModel):
     name : str
     email : str
     blogs : List[Blog] = []
-    class Config():
-        orm_mode = True
+    model_config = ConfigDict(from_attributes = True)
 
 
 class showBlog(Blog):
     title : str
     body : str
-    creator : showUser
+    creator : Optional[showUser] = None
 
-    class Config():
-        orm_mode = True
+    model_config = ConfigDict(from_attributes = True)

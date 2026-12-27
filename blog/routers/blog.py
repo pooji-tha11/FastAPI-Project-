@@ -1,5 +1,5 @@
 from typing import List
-from fastapi import APIRouter, Depends, Response, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from .. import schemas, database, models
 from sqlalchemy.orm import Session
 from fastapi import status
@@ -29,8 +29,8 @@ def remove(id, db : Session = Depends(get_db)):
 @router.put('/{id}', status_code = status.HTTP_202_ACCEPTED)
 def update(id : int, request : schemas.Blog, db : Session = Depends(get_db)):
     return blog.update(id, request, db)
-    d
+    
 
-@router.get('/{id}', status_code = 200, response_model = schemas.showBlog)
-def display(id : int, db : Session = Depends(get_db)):
-    return blog.display(id, response, db)
+@router.get('/{id}',status_code=200,response_model=schemas.showBlog)
+def display(id:int,db:Session=Depends(get_db)):
+    return blog.display(id,db)
